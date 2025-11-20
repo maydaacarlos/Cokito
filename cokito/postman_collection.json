@@ -1,0 +1,1400 @@
+{
+  "info": {
+      "name": "Cokito API - Academia COKITO+",
+      "description": "Colección completa de endpoints para la Academia COKITO+. Incluye autenticación JWT, gestión de usuarios, ciclos académicos, cursos, áreas académicas (RF03), recursos académicos (RF04), gestión de acceso diferenciado por rol, CRUD de estudiantes y docentes, y gestión de estudiantes en cursos.",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "version": {
+        "major": 1,
+        "minor": 5,
+        "patch": 0
+      }
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"email\": \"admin@cokito.com\",\n  \"password\": \"admin123\",\n  \"rol\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  var jsonData = pm.response.json();",
+                  "  if (jsonData.token) {",
+                  "    pm.environment.set(\"token\", jsonData.token);",
+                  "    console.log(\"Token guardado en variable de entorno\");",
+                  "  }",
+                  "  if (jsonData.refreshToken) {",
+                  "    pm.environment.set(\"refresh_token\", jsonData.refreshToken);",
+                  "  }",
+                  "}",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By Username",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/username/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "username",
+                "admin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "Admin Test",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Docente Test",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/docente/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "docente",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Estudiante Test",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estudiante/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estudiante",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ciclos",
+      "item": [
+        {
+          "name": "Get Ciclos Disponibles (RF01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ciclos/disponibles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ciclos",
+                "disponibles"
+              ]
+            },
+            "description": "RF01: Obtiene los 8 ciclos activos disponibles en la plataforma. Endpoint público."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Ciclo By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ciclos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ciclos",
+                "1"
+              ]
+            },
+            "description": "Obtiene un ciclo específico por su ID. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Ciclos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ciclos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ciclos"
+              ]
+            },
+            "description": "Obtiene todos los ciclos (activos e inactivos). Requiere autenticación."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "Get Cursos Por Ciclo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cursos/ciclo/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                "ciclo",
+                "1"
+              ]
+            },
+            "description": "Obtiene todos los cursos activos de un ciclo específico. Endpoint público."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Curso By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cursos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                "1"
+              ]
+            },
+            "description": "Obtiene un curso específico por su ID. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Cursos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cursos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos"
+              ]
+            },
+            "description": "Obtiene todos los cursos activos. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cursos Agrupados Por Área (RF03)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cursos/ciclo/1/agrupados-por-area",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                "ciclo",
+                "1",
+                "agrupados-por-area"
+              ]
+            },
+            "description": "RF03: Obtiene los cursos de un ciclo agrupados por áreas académicas. Cada ciclo debe contener cursos agrupados por áreas temáticas. Endpoint público."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cursos Por Área Académica",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cursos/area/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                "area",
+                "1"
+              ]
+            },
+            "description": "Obtiene todos los cursos de un área académica específica. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Agregar Estudiante a Curso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudianteId\": 1,\n  \"cursoId\": 1,\n  \"progreso\": 0,\n  \"estado\": \"activo\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cursos/agregar-estudiante",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                "agregar-estudiante"
+              ]
+            },
+            "description": "Agrega un estudiante a un curso. Solo los DOCENTES pueden agregar estudiantes a cursos. El matriculaId es opcional - si no se proporciona, el sistema buscará una matrícula existente del estudiante en el ciclo del curso, o creará una nueva automáticamente."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Áreas Académicas",
+      "item": [
+        {
+          "name": "Get Áreas Académicas Por Ciclo (RF03)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/areas-academicas/ciclo/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "areas-academicas",
+                "ciclo",
+                "1"
+              ]
+            },
+            "description": "RF03: Obtiene todas las áreas académicas de un ciclo específico, ordenadas por orden. Endpoint público."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Áreas Académicas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/areas-academicas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "areas-academicas"
+              ]
+            },
+            "description": "Obtiene todas las áreas académicas del sistema. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Área Académica By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/areas-academicas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "areas-academicas",
+                "1"
+              ]
+            },
+            "description": "Obtiene un área académica específica por su ID. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Área Académica",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Matemática\",\n  \"descripcion\": \"Área de matemáticas básicas y avanzadas\",\n  \"cicloId\": 1,\n  \"orden\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/areas-academicas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "areas-academicas"
+              ]
+            },
+            "description": "Crea una nueva área académica. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Área Académica",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Matemática Avanzada\",\n  \"descripcion\": \"Área de matemáticas avanzadas\",\n  \"cicloId\": 1,\n  \"orden\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/areas-academicas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "areas-academicas",
+                "1"
+              ]
+            },
+            "description": "Actualiza un área académica existente. Requiere autenticación."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Área Académica",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/areas-academicas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "areas-academicas",
+                "1"
+              ]
+            },
+            "description": "Elimina un área académica. Requiere autenticación."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accesos",
+      "item": [
+        {
+          "name": "Gestionar Acceso (RF02)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudianteId\": 1,\n  \"cicloId\": 1,\n  \"accesoHabilitado\": true,\n  \"motivo\": \"Matrícula completada\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accesos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos"
+              ]
+            },
+            "description": "RF02: Habilitar o restringir el acceso de un estudiante a un ciclo. Solo administradores pueden realizar esta acción."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Accesos Por Estudiante",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accesos/estudiante/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "estudiante",
+                "1"
+              ]
+            },
+            "description": "Obtiene todos los accesos (habilitados y restringidos) de un estudiante específico. Solo administradores."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Accesos Habilitados Por Estudiante",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accesos/estudiante/1/habilitados",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "estudiante",
+                "1",
+                "habilitados"
+              ]
+            },
+            "description": "Obtiene solo los accesos habilitados de un estudiante. Disponible para ADMIN y ESTUDIANTE."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Accesos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accesos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos"
+              ]
+            },
+            "description": "Obtiene todos los accesos del sistema. Solo administradores."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Acceso By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accesos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "1"
+              ]
+            },
+            "description": "Obtiene un acceso específico por su ID. Solo administradores."
+          },
+          "response": []
+        },
+        {
+          "name": "Verificar Acceso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accesos/verificar?estudianteId=1&cicloId=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "verificar"
+              ],
+              "query": [
+                {
+                  "key": "estudianteId",
+                  "value": "1",
+                  "description": "ID del estudiante"
+                },
+                {
+                  "key": "cicloId",
+                  "value": "1",
+                  "description": "ID del ciclo"
+                }
+              ]
+            },
+            "description": "Verifica si un estudiante tiene acceso habilitado a un ciclo. Disponible para ADMIN y ESTUDIANTE."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Acceso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accesos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "1"
+              ]
+            },
+            "description": "Elimina un acceso (restricción permanente). Solo administradores."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recursos Académicos (RF04)",
+      "item": [
+        {
+          "name": "Get Todos los Recursos de un Curso (RF04)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recursos/curso/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recursos",
+                "curso",
+                "1"
+              ]
+            },
+            "description": "RF04: Obtiene todos los recursos de un curso (materiales, videos, evaluaciones, sesiones, recursos adicionales). Solo se muestran si el usuario está matriculado. Requiere autenticación y verificación de matrícula."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Materiales de un Curso (RF04)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recursos/curso/1/materiales",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recursos",
+                "curso",
+                "1",
+                "materiales"
+              ]
+            },
+            "description": "RF04: Obtiene los materiales de un curso. Solo se muestran si el usuario está matriculado. Requiere autenticación y verificación de matrícula."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Videos de un Curso (RF04)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recursos/curso/1/videos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recursos",
+                "curso",
+                "1",
+                "videos"
+              ]
+            },
+            "description": "RF04: Obtiene los videos de un curso. Solo se muestran si el usuario está matriculado. Requiere autenticación y verificación de matrícula."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Evaluaciones de un Curso (RF04)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recursos/curso/1/evaluaciones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recursos",
+                "curso",
+                "1",
+                "evaluaciones"
+              ]
+            },
+            "description": "RF04: Obtiene las evaluaciones de un curso. Solo se muestran si el usuario está matriculado. Requiere autenticación y verificación de matrícula."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sesiones de un Curso (RF04)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recursos/curso/1/sesiones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recursos",
+                "curso",
+                "1",
+                "sesiones"
+              ]
+            },
+            "description": "RF04: Obtiene las sesiones de un curso. Solo se muestran si el usuario está matriculado. Requiere autenticación y verificación de matrícula."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recursos Adicionales de un Curso (RF04)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recursos/curso/1/recursos-adicionales",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recursos",
+                "curso",
+                "1",
+                "recursos-adicionales"
+              ]
+            },
+            "description": "RF04: Obtiene los recursos adicionales de un curso. Solo se muestran si el usuario está matriculado. Requiere autenticación y verificación de matrícula."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Estudiantes",
+      "item": [
+        {
+          "name": "Crear Estudiante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez\",\n  \"fechaNacimiento\": \"2005-05-15\",\n  \"dni\": \"12345678\",\n  \"correo\": \"juan.perez@example.com\",\n  \"telefono\": \"987654321\",\n  \"estadoMatricula\": \"inactivo\",\n  \"username\": \"juan.perez\",\n  \"email\": \"juan.perez@example.com\",\n  \"password\": \"password123\",\n  \"academiaId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/estudiantes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estudiantes"
+              ]
+            },
+            "description": "Crea un nuevo estudiante. Solo admin@cokito.com puede crear estudiantes."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Estudiantes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estudiantes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estudiantes"
+              ]
+            },
+            "description": "Obtiene todos los estudiantes. Disponible para ADMIN y DOCENTE."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Estudiante By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estudiantes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estudiantes",
+                "1"
+              ]
+            },
+            "description": "Obtiene un estudiante específico por su ID. Disponible para ADMIN y DOCENTE."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Estudiante",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Carlos\",\n  \"apellido\": \"Pérez García\",\n  \"fechaNacimiento\": \"2005-05-15\",\n  \"dni\": \"12345678\",\n  \"correo\": \"juan.perez@example.com\",\n  \"telefono\": \"987654321\",\n  \"estadoMatricula\": \"activo\",\n  \"username\": \"juan.perez\",\n  \"email\": \"juan.perez@example.com\",\n  \"academiaId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/estudiantes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estudiantes",
+                "1"
+              ]
+            },
+            "description": "Actualiza un estudiante existente. Solo ADMIN puede actualizar estudiantes."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Estudiante",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estudiantes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estudiantes",
+                "1"
+              ]
+            },
+            "description": "Elimina un estudiante. Solo ADMIN puede eliminar estudiantes."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Docentes",
+      "item": [
+        {
+          "name": "Crear Docente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María\",\n  \"correo\": \"maria.garcia@example.com\",\n  \"telefono\": \"987654321\",\n  \"estado\": \"activo\",\n  \"username\": \"maria.garcia\",\n  \"email\": \"maria.garcia@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/docentes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "docentes"
+              ]
+            },
+            "description": "Crea un nuevo docente. Solo admin@cokito.com puede crear docentes."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Docentes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/docentes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "docentes"
+              ]
+            },
+            "description": "Obtiene todos los docentes. Solo ADMIN puede ver todos los docentes."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Docente By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/docentes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "docentes",
+                "1"
+              ]
+            },
+            "description": "Obtiene un docente específico por su ID. Solo ADMIN."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Docente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María García\",\n  \"correo\": \"maria.garcia@example.com\",\n  \"telefono\": \"987654321\",\n  \"estado\": \"activo\",\n  \"username\": \"maria.garcia\",\n  \"email\": \"maria.garcia@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/docentes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "docentes",
+                "1"
+              ]
+            },
+            "description": "Actualiza un docente existente. Solo ADMIN puede actualizar docentes."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Docente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/docentes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "docentes",
+                "1"
+              ]
+            },
+            "description": "Elimina un docente. Solo ADMIN puede eliminar docentes."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
